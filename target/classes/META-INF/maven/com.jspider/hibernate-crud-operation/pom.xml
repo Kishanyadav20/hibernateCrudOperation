@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.jspider</groupId>
+  <artifactId>hibernate-crud-operation</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>hibernate-crud-operation</name>
+
+  <properties>
+    <!-- Java -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- Versions -->
+    <axis2.version>2.0.0</axis2.version>
+    <maven.compiler.plugin.version>3.10.1</maven.compiler.plugin.version>
+    <lombok.version>1.18.42</lombok.version>
+    <mysql.connector.version>8.0.33</mysql.connector.version>
+    <hibernate.version>7.1.1.Final</hibernate.version>
+  </properties>
+
+  <dependencies>
+    <!-- Axis2 libs (provided if runtime/container supplies them) -->
+    <dependency>
+      <groupId>org.apache.axis2</groupId>
+      <artifactId>axis2-adb</artifactId>
+      <version>${axis2.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.axis2</groupId>
+      <artifactId>axis2-transport-http</artifactId>
+      <version>${axis2.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.axis2</groupId>
+      <artifactId>axis2-transport-local</artifactId>
+      <version>${axis2.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Lombok: keep as provided and enable annotation processing in the compiler plugin -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- MySQL Connector -->
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <version>${mysql.connector.version}</version>
+    </dependency>
+
+    <!-- Hibernate core (Hibernate 7 uses Jakarta APIs) -->
+    <dependency>
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-core</artifactId>
+      <version>${hibernate.version}</version>
+    </dependency>
+
+    <!-- Jakarta Persistence API required for Hibernate 7 -->
+    <dependency>
+  <groupId>jakarta.persistence</groupId>
+  <artifactId>jakarta.persistence-api</artifactId>
+  <version>3.2.0</version> <!-- or 3.0.0 / 3.1.0 ; pick one compatible with your Hibernate -->
+</dependency>
+
+
+    <!-- (Optional) Logging facade - replace with your preferred logger -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>1.7.36</version>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+      <version>1.7.36</version>
+      <scope>runtime</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Compiler plugin: set release 17 and enable annotation processors (Lombok) -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>${maven.compiler.plugin.version}</version>
+        <configuration>
+          <!-- use release for JDK 9+ -->
+          <release>${maven.compiler.release}</release>
+          <encoding>${project.build.sourceEncoding}</encoding>
+
+          <!-- register Lombok as an annotation processor -->
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+              <version>${lombok.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+
+      <!-- Axis2 simple server plugin (version from axis2.version property) -->
+      <plugin>
+        <groupId>org.apache.axis2</groupId>
+        <artifactId>simple-server-maven-plugin</artifactId>
+        <version>${axis2.version}</version>
+      </plugin>
+
+      <!-- Axis2 AAR plugin -->
+      <plugin>
+        <groupId>org.apache.axis2</groupId>
+        <artifactId>axis2-aar-maven-plugin</artifactId>
+        <version>${axis2.version}</version>
+        <configuration>
+          <servicesXmlFile>src/main/resources/services/SimpleService/META-INF/services.xml</servicesXmlFile>
+        </configuration>
+        <executions>
+          <execution>
+            <id>generates-aar</id>
+            <phase>package</phase>
+            <goals>
+              <goal>aar</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+    </plugins>
+  </build>
+</project>
